@@ -1,0 +1,20 @@
+name: Swift Build & Run
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Build Swift package
+      run: swift build
+
+    - name: Run Swift program
+      run: swift run
